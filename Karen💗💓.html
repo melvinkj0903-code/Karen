@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Karen ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background: radial-gradient(circle at bottom,#2b0033,#000);
+  color:white;
+  font-family: Georgia, serif;
+}
+
+#start{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  font-size:28px;
+  cursor:pointer;
+  z-index:10;
+  font-family:'Great Vibes', cursive;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2;}to{opacity:1;}}
+
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:rgba(255,255,255,.95);
+  color:#6a004d;
+  padding:30px;
+  border-radius:20px;
+  width:340px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,105,180,.7);
+  transition:1s;
+}
+
+.card.show{transform:translate(-50%,-50%) scale(1);}
+
+h2{
+  font-family:'Great Vibes', cursive;
+  font-size:40px;
+  margin-top:0;
+}
+
+#message, #counter{
+  font-family: Georgia, serif;
+}
+
+.fall{
+  position:absolute;
+  top:-20px;
+  animation: fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">💖 Toca la pantalla… tengo algo para ti 💖</div>
+
+<div class="card" id="card">
+  <h2>Te amo Karen ❤️</h2>
+  <div id="message"></div>
+  <p id="counter"></p>
+</div>
+
+<audio id="music" loop>
+  <source src="en-la-danza-y-en-los-suenos.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// estrellas
+for(let i=0;i<150;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(Math.random()*2+1)+"s";
+  document.body.appendChild(s);
+}
+
+// iniciar
+document.getElementById("start").onclick=()=>{
+  document.getElementById("start").style.display="none";
+  document.getElementById("card").classList.add("show");
+  document.getElementById("music").play();
+  type();
+};
+
+// mensaje escribir
+const text=`Desde que llegaste a mi vida,
+todo es más bonito.
+
+Tu sonrisa ilumina mis días
+y tu amor llena mi corazón.
+
+Gracias por existir
+y por hacerme tan feliz ❤️`;
+
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("message").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,40);
+  }
+}
+
+// lluvia
+function rain(){
+  const el=document.createElement("div");
+  el.className="fall";
+  el.innerText=Math.random()>0.5?"🌹":"❤️";
+  el.style.left=Math.random()*window.innerWidth+"px";
+  el.style.fontSize=(Math.random()*20+20)+"px";
+  el.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+}
+setInterval(rain,150);
+
+// contador
+const startDate=new Date("2025-02-14");
+function updateCounter(){
+  const now=new Date();
+  const diff=Math.floor((now-startDate)/(1000*60*60*24));
+  document.getElementById("counter").textContent=
+    "Desde que te conocí han pasado "+diff+" días 💖";
+}
+setInterval(updateCounter,1000);
+updateCounter();
+</script>
+
+</body>
+</html>
